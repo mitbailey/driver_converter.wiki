@@ -7,44 +7,56 @@
 
 ## Deal with threading in class causing increase in ref count hence delete not working
 ```py
+from sys import getrefcount
 import threading
 from time import sleep
 import weakref
 
 class Test:
+    count = 0
     def __init__(self):
         self.done = False
+        self.id = Test.count
+        Test.count += 1
         self.thread = threading.Thread(target = Test.fcn, args = [weakref.proxy(self)])
-        print(self)
+        print('Created:', self.id)
 
     def start(self):
         self.thread.start()
 
     def __del__(self):
-        print('Deleting')
+        # print('++++++++++++++++++')
+        # print('Deleting %d'%(self.id))
         self.done = True
         self.thread.join()
-        print('Deleted')
+        # print('Deleted %d'%(self.id))
+        # print('------------------')
 
     @staticmethod
     def fcn(arg):
-        print('Thread starting:', end='')
-        print(arg)
+        print('Thread starting: %d'%(arg.id))
         while not arg.done:
             # print('Sleeping for 1 second...')
             sleep(1)
-        print('Thread exiting:', end='')
-        print(arg)
+        print('Thread exiting: %d'%(arg.id))
+
     
 
-a = Test()
-b = Test()
-a.start()
-b.start()
-n = 4
+objs = [Test() for _ in range(10)]
+for obj in objs:
+    obj.start()
+del obj # NOTE: VERY important. Without this, there is an extra reference for the last element of the list
+
+# NOTE: Use index to iterate over list of objects!
+
+n = 10
+clr = 0
 for i in range(n):
-    print('Remaining: %d s'%(n - i), end = '\r')
+    print(' '*clr, end = '\r')
+    msg = 'Remaining: %d s'%(n - i)
+    clr = len(msg)
+    print(msg, end = '\r')
     sleep(1)
 print()
-del a, b
+del objs # NOTE: works only where all references created by iterating over the list are finished
 ```
