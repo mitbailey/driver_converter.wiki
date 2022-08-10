@@ -45,7 +45,8 @@ class Test:
 objs = [Test() for _ in range(10)]
 for obj in objs:
     obj.start()
-del obj # NOTE: VERY important. Without this, there is an extra reference for the last element of the list
+del obj # NOTE: VERY important. Without this, there is an extra reference 
+        # for the last element of the list.
 
 # NOTE: Use index to iterate over list of objects!
 
@@ -58,5 +59,6 @@ for i in range(n):
     print(msg, end = '\r')
     sleep(1)
 print()
-del objs # NOTE: works only where all references created by iterating over the list are finished
+del objs # NOTE: works only where all other references created by iterating over 
+         # the list are deleted
 ```
