@@ -18,7 +18,10 @@ class Test:
         self.done = False
         self.id = Test.count
         Test.count += 1
-        self.thread = threading.Thread(target = Test.fcn, args = [weakref.proxy(self)])
+        self.thread = threading.Thread(target = Test.fcn, 
+                                         args = [weakref.proxy(self)]) # NOTE: pass this object
+                                                                       # without increasing refcount
+
         print('Created:', self.id)
 
     def start(self):
