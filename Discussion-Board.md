@@ -4,6 +4,7 @@
 1. https://docs.python.org/3/library/configparser.html
 1. https://stackoverflow.com/questions/3941917/can-the-open-file-dialog-be-used-to-select-a-folder
 1. https://stackoverflow.com/questions/6227590/finding-the-users-my-documents-path
+1. https://www.programiz.com/python-programming/property
 
 ## Deal with threading in class causing increase in ref count hence delete not working
 ```py
